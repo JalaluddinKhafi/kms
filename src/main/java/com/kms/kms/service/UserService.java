@@ -7,6 +7,9 @@ import com.kms.kms.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class UserService {
@@ -38,5 +41,17 @@ public class UserService {
         return userRepository.findByUsername(username).orElseThrow(() -> new RuntimeException("User Not Found!: "+username));
     }
 
+    // update user last login time
 
+    public void updateLastLogin(String username){
+        User user=findByUsername(username);
+        user.setLastLogin(LocalDateTime.now());
+        userRepository.save(user);
+    }
+
+
+    // get all users
+    public List<User> findAllUsers(){
+        return userRepository.findAll();
+    }
 }
